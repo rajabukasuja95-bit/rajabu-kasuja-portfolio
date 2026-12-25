@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rajabu Kasuja | Procurement & Supply Chain CV Portfolio</title>
+  <style>
+    :root {
+      --navy: #0f2942;
+      --teal: #0d9488;
+      --bg: #eef2f6;
+      --paper: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: #dbe4ee;
+      --soft-blue: #eff6ff;
+      --soft-teal: #f0fdfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top left, #dbeafe 0%, var(--bg) 45%, #e2e8f0 100%);
+      color: var(--text);
+      line-height: 1.58;
+      padding: 1.25rem 0.9rem 3rem;
+    }
+    .topbar {
+      max-width: 980px; margin: 0 auto 1rem; background: rgba(255,255,255,0.92);
+      border: 1px solid var(--line); border-radius: 14px; padding: 0.75rem 1.25rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+      position: sticky; top: 0.75rem; z-index: 50;
+    }
+    .topbar-brand { font-weight: 800; color: var(--navy); text-decoration: none; }
+    .topbar-links { display: flex; flex-wrap: wrap; gap: 0.95rem; font-size: 0.88rem; }
+    .topbar-links a { color: var(--muted); text-decoration: none; font-weight: 600; }
+    .cv-sheet {
+      max-width: 980px; margin: 0 auto; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 18px; overflow: hidden; box-shadow: 0 20px 45px rgba(15,41,66,0.12);
+    }
+    .cv-hero {
+      background: linear-gradient(125deg, #0f2942 0%, #164e63 58%, #0f766e 100%);
+      color: #fff; padding: 2.25rem 2.5rem; display: flex; align-items: center; gap: 1.85rem;
+    }
+    .profile-box {
+      flex-shrink: 0; width: 136px; height: 136px; border-radius: 18px;
+      border: 3px solid rgba(255,255,255,0.85); overflow: hidden; background: rgba(255,255,255,0.14);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .profile-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .profile-fallback { text-align: center; font-size: 0.78rem; color: #e2e8f0; padding: 0.6rem; }
+    .header-info { flex: 1; }
+    .role-tag {
+      display: inline-block; background: rgba(255,255,255,0.16); color: #99f6e4;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 0.24rem 0.7rem; border-radius: 999px; margin-bottom: 0.55rem;
+    }
+    .header-info h1 { font-size: 2.1rem; text-transform: uppercase; margin-bottom: 0.35rem; }
+    .contact-line { font-size: 0.92rem; color: #e2e8f0; margin-bottom: 0.22rem; }
+    .contact-line a { color: #fde68a; text-decoration: none; }
+    .header-actions { margin-top: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.48rem 0.95rem;
+      border-radius: 8px; font-size: 0.85rem; font-weight: 700; text-decoration: none; border: none; cursor: pointer;
+    }
+    .btn-gold { background: #f59e0b; color: #0f172a; }
+    .btn-glass { background: rgba(255,255,255,0.14); color: #fff; border: 1.5px solid rgba(255,255,255,0.4); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .cv-body { padding: 2.2rem 2.5rem; }
+    section.cv-section { margin-bottom: 2rem; }
+    h2.cv-heading {
+      font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--navy);
+      margin-bottom: 0.95rem; padding-bottom: 0.4rem; border-bottom: 2px solid var(--line);
+    }
+    .profile-card {
+      background: linear-gradient(135deg, var(--soft-blue) 0%, var(--soft-teal) 100%);
+      border-left: 4px solid var(--teal); border-radius: 10px; padding: 1.05rem 1.25rem;
+    }
+    .entry { margin-bottom: 1.05rem; padding-left: 0.85rem; border-left: 2px solid #cbd5e1; }
+    .entry-org { font-weight: 700; color: var(--navy); font-size: 0.99rem; }
+    .entry-role { font-weight: 600; color: var(--teal); font-size: 0.91rem; margin-bottom: 0.35rem; }
+    ul.cv-list { padding-left: 1.25rem; }
+    ul.cv-list li { margin-bottom: 0.25rem; font-size: 0.94rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 0.5rem; list-style: none; }
+    .skills-grid li {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 8px;
+      padding: 0.45rem 0.75rem; font-size: 0.89rem; font-weight: 600; color: var(--navy);
+    }
+    .cert-toolbar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; font-size: 0.88rem; color: var(--muted); }
+    .cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 1rem; }
+    .cert-card {
+      border: 1px solid var(--line); border-radius: 12px; padding: 0.95rem; background: #fff;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .cert-badge {
+      display: inline-block; background: var(--soft-teal); color: var(--teal); border: 1px solid #99f6e4;
+      font-size: 0.72rem; font-weight: 800; padding: 0.16rem 0.55rem; border-radius: 999px; margin-bottom: 0.45rem; width: fit-content;
+    }
+    .cert-card h3 { font-size: 0.95rem; margin-bottom: 0.22rem; color: var(--navy); }
+    .cert-card p { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.65rem; }
+    .cert-thumb { width: 100%; height: 132px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); cursor: pointer; margin-bottom: 0.7rem; }
+    .cv-footer { background: #0f2942; color: #cbd5e1; text-align: center; padding: 1.15rem; font-size: 0.86rem; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.84); z-index: 200; align-items: center; justify-content: center; padding: 1rem; }
+    .modal.active { display: flex; }
+    .modal-box { background: #fff; border-radius: 14px; max-width: 880px; width: 100%; max-height: 90vh; overflow: auto; padding: 1.25rem; position: relative; }
+    .modal-close { position: absolute; top: 0.55rem; right: 0.9rem; font-size: 1.65rem; background: none; border: none; cursor: pointer; }
+    .modal-box img { width: 100%; height: auto; border-radius: 8px; }
+    @media (max-width: 700px) { .cv-hero { flex-direction: column; text-align: center; padding: 1.8rem 1.25rem; } .cv-body { padding: 1.5rem 1.15rem; } }
+    @media print { body { background: #fff; padding: 0; } .topbar, .header-actions, .cert-toolbar { display: none; } .cv-sheet { box-shadow: none; border: none; } }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="#" class="topbar-brand">RAJABU KASUJA &bull; CV PORTFOLIO</a>
+    <div class="topbar-links">
+      <a href="#profile">Profile</a>
+      <a href="#experience">Experience</a>
+      <a href="#simulations">Simulations</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+    </div>
+  </div>
+  <article class="cv-sheet">
+    <header class="cv-hero">
+      <div class="profile-box">
+        <img id="profileImg" src="profile.jpg" alt="Rajabu Kasuja Profile Photo" onerror="this.style.display='none'; document.getElementById('profileFallback').style.display='block';" />
+        <div id="profileFallback" class="profile-fallback" style="display:none;">Upload <strong>profile.jpg</strong></div>
+      </div>
+      <div class="header-info">
+        <span class="role-tag">Procurement &bull; Logistics &bull; Supply Chain</span>
+        <h1>Rajabu Kasuja</h1>
+        <p class="contact-line">Dar es Salaam, Tanzania | +255 749 809 118 | <a href="mailto:rajabukasuja95@gmail.com">rajabukasuja95@gmail.com</a></p>
+        <p class="contact-line">LinkedIn: <a href="https://linkedin.com/in/rajabu-kasuja-179921236" target="_blank">linkedin.com/in/rajabu-kasuja-179921236</a></p>
+        <div class="header-actions">
+          <a href="#certificates" class="btn btn-gold">View Verified Certificates</a>
+          <label class="btn btn-glass">Upload Profile Photo <input type="file" id="photoInput" accept="image/*" style="display:none;" /></label>
+          <button type="button" class="btn btn-glass" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+    </header>
+    <div class="cv-body">
+      <section id="profile" class="cv-section">
+        <h2 class="cv-heading">Professional Profile</h2>
+        <div class="profile-card">
+          <p>Procurement and Supply Chain Management professional with academic qualifications in Procurement, Logistics, Transportation Management, and Procurement Acquisition. Possesses knowledge of procurement processes, purchasing operations, supplier coordination, tendering procedures, trade facilitation, and supply chain documentation. Skilled in data management, digital documentation, business communication, and administrative coordination. Demonstrates strong analytical, organizational, and problem-solving abilities, with a commitment to promoting efficiency, accuracy, and accountability in procurement and supply chain operations.</p>
+        </div>
+      </section>
+      <section id="experience" class="cv-section">
+        <h2 class="cv-heading">Professional Experience</h2>
+        <div class="entry">
+          <div class="entry-org">Kigoma Ujiji Municipal Council, Tanzania</div>
+          <div class="entry-role">Procurement Assistant &ndash; Field Experience</div>
+          <ul class="cv-list">
+            <li>Assisted in preparing and handling procurement documentation.</li>
+            <li>Supported quotation collection, review, and comparison processes.</li>
+            <li>Assisted in monitoring purchasing activities and following up on purchase orders.</li>
+            <li>Coordinated with suppliers regarding procurement requirements.</li>
+            <li>Maintained procurement records, documentation, and filing systems.</li>
+            <li>Participated in tendering activities and procurement evaluation processes.</li>
+          </ul>
+        </div>
+      </section>
+      <section id="simulations" class="cv-section">
+        <h2 class="cv-heading">Virtual Job Simulations &amp; Professional Development</h2>
+        <div class="entry"><div class="entry-org">BCG X | Data Science Job Simulation &ndash; Forage</div><ul class="cv-list"><li>Exploratory data analysis, data cleaning, and feature engineering.</li><li>Built models, evaluated performance, and developed insights and recommendations.</li></ul></div>
+        <div class="entry"><div class="entry-org">Citi | Markets Sales &amp; Trading Job Simulation &ndash; Forage</div><ul class="cv-list"><li>Prepared for the morning meeting and wrapped up the week.</li><li>Pitched a trade and hedged risk.</li></ul></div>
+        <div class="entry"><div class="entry-org">Third Bridge | Client Service Delivery Job Simulation &ndash; Forage</div><ul class="cv-list"><li>Responded to simulated client requests and reviewed expert profiles.</li><li>Prepared relevant client pitches and practiced professional service delivery.</li></ul></div>
+        <div class="entry"><div class="entry-org">National Broadband Network | Trainee Customer Field Technician &ndash; Forage</div><ul class="cv-list"><li>Practiced fibre installation procedures through a simulated work environment.</li><li>Worked through network fault identification and troubleshooting exercises.</li></ul></div>
+        <div class="entry"><div class="entry-org">Forage Customer Service Job Simulation</div><ul class="cv-list"><li>Practiced handling customer inquiries and service-related requests.</li><li>Completed simulated password-reset and withdrawal-assistance tasks.</li></ul></div>
+        <div class="entry"><div class="entry-org">PNC | Partner Up &ndash; Professionalism &amp; Power Skills &ndash; Forage</div><ul class="cv-list"><li>Developed professional communication and first-impression skills.</li><li>Practiced teamwork and problem-solving approaches.</li></ul></div>
+      </section>
+      <section id="certificates" class="cv-section">
+        <h2 class="cv-heading">Certificates &amp; Verified Credentials</h2>
+        <div class="cert-toolbar"><span>Click any certificate to inspect full view.</span><span>Folder: <code>certs/</code></span></div>
+        <div class="cert-grid">
+          <div class="cert-card"><div><span class="cert-badge">UN / ESCAP</span><h3>Next Generation Trade Facilitation</h3><p>UNCTAD / ESCAP &bull; 19 May &ndash; 19 June 2025</p><img src="certs/unctad-trade-facilitation.jpg" alt="UNCTAD ESCAP Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/unctad-trade-facilitation.jpg')">View Certificate</button></div>
+          <div class="cert-card"><div><span class="cert-badge">CIQ / Athena</span><h3>Procurement Management &amp; Acquisition (Level 7)</h3><p>Athena Global Education &bull; 21 Aug 2026 &bull; 100/100</p><img src="certs/athena-procurement-level7.jpg" alt="Athena Level 7 Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/athena-procurement-level7.jpg')">View Certificate</button></div>
+          <div class="cert-card"><div><span class="cert-badge">Forage</span><h3>BCG X &ndash; Data Science Job Simulation</h3><p>August 20th, 2026</p><img src="certs/bcgx-data-science.jpg" alt="BCG X Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/bcgx-data-science.jpg')">View Certificate</button></div>
+          <div class="cert-card"><div><span class="cert-badge">Forage</span><h3>Citi &ndash; Markets Sales &amp; Trading Simulation</h3><p>August 26th, 2026</p><img src="certs/citi-markets-sales.jpg" alt="Citi Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/citi-markets-sales.jpg')">View Certificate</button></div>
+          <div class="cert-card"><div><span class="cert-badge">Forage</span><h3>Third Bridge &ndash; Client Service Delivery</h3><p>November 21st, 2026</p><img src="certs/third-bridge-client-service.jpg" alt="Third Bridge Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/third-bridge-client-service.jpg')">View Certificate</button></div>
+          <div class="cert-card"><div><span class="cert-badge">Forage</span><h3>NBN &ndash; Trainee Customer Field Technician</h3><p>November 20th, 2026</p><img src="certs/nbn-field-technician.jpg" alt="NBN Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/nbn-field-technician.jpg')">View Certificate</button></div>
+          <div class="cert-card"><div><span class="cert-badge">HP LIFE</span><h3>Customer Relationship Management</h3><p>HP Foundation &bull; 12/23/2026</p><img src="certs/hp-crm.jpg" alt="HP Foundation Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/hp-crm.jpg')">View Certificate</button></div>
+          <div class="cert-card"><div><span class="cert-badge">The Art of Service Academy</span><h3>Generative AI Security &amp; Algorithmic Recommendations</h3><p>Certificate of Applied Competence &bull; 21 December 2026</p><img src="certs/art-of-service-ai-governance.jpg" alt="The Art of Service Academy Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/art-of-service-ai-governance.jpg')">View Certificate</button></div>
+        </div>
+      </section>
+      <section id="skills" class="cv-section">
+        <h2 class="cv-heading">Digital Skills</h2>
+        <ul class="skills-grid">
+          <li>Microsoft Excel &ndash; Advanced</li><li>Google Sheets &ndash; Advanced</li><li>Microsoft Word &ndash; Advanced</li><li>Google Docs &ndash; Advanced</li>
+          <li>Microsoft Outlook &ndash; Advanced</li><li>Gmail &ndash; Advanced</li><li>Data Entry &ndash; Advanced</li><li>Web Research &ndash; Advanced</li>
+          <li>Google Drive &ndash; Advanced</li><li>Google Workspace &ndash; Advanced</li><li>Microsoft 365 &ndash; Advanced</li><li>Google Calendar &ndash; Advanced</li>
+          <li>Slack &ndash; Advanced</li><li>Zoom &ndash; Advanced</li>
+        </ul>
+      </section>
+      <section id="education" class="cv-section">
+        <h2 class="cv-heading">Education &amp; Additional Coursework</h2>
+        <div class="entry"><div class="entry-org">Dar es Salaam Maritime Institute (DMI), Tanzania</div><p>Diploma in Procurement, Logistics and Transportation Management.</p></div>
+        <div class="entry"><div class="entry-org">Athena Global Education</div><p>Certificate in Procurement Management &amp; Acquisition.</p></div>
+        <div class="entry"><div class="entry-org">United Nations Trade and Development (UNCTAD) / ESCAP</div><p>Global Online Course on Next Generation Trade Facilitation &ndash; Certificate of Completion.</p></div>
+        <div class="entry"><div class="entry-org">HP Foundation</div><p>Customer Relationship Management.</p></div>
+        <div class="entry"><div class="entry-org">The Art of Services Academy</div><ul class="cv-list"><li>Administrative Measures for the Security Assessment of Generative AI Services (2023).</li><li>Algorithmic Recommendations Management Provisions (2022).</li></ul></div>
+      </section>
+      <section class="cv-section"><h2 class="cv-heading">Languages</h2><p>Swahili &ndash; Native | English &ndash; C1 (Advanced)</p></section>
+      <section class="cv-section">
+        <h2 class="cv-heading">Additional Information</h2>
+        <p><strong>Location:</strong> Dar es Salaam, Tanzania</p>
+        <p><strong>Work Preference:</strong> Procurement, Purchasing, Logistics and Supply Chain Operations</p>
+        <p><strong>Professional Interests:</strong> Procurement Administration, Supplier Coordination, Trade Facilitation, Purchasing and Supply Chain Operations</p>
+      </section>
+    </div>
+    <footer class="cv-footer">Rajabu Kasuja &bull; Procurement, Logistics &amp; Supply Chain Management Portfolio</footer>
+  </article>
+  <div class="modal" id="certModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box"><button type="button" class="modal-close" onclick="closeModal()">&times;</button><img id="modalImg" src="" alt="Certificate Full View" /></div>
+  </div>
+  <script>
+    function openModal(src) { document.getElementById('modalImg').src = src; document.getElementById('certModal').classList.add('active'); }
+    function closeModal() { document.getElementById('certModal').classList.remove('active'); }
+    document.getElementById('photoInput').addEventListener('change', (e) => {
+      const file = e.target.files[0]; if (!file) return;
+      const img = document.getElementById('profileImg'); img.src = URL.createObjectURL(file); img.style.display = 'block';
+      document.getElementById('profileFallback').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
