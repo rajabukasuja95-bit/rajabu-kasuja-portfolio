@@ -47,7 +47,7 @@
       border: 3px solid rgba(255,255,255,0.85); overflow: hidden; background: rgba(255,255,255,0.14);
       display: flex; align-items: center; justify-content: center;
     }
-    .profile-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .profile-box img { width: 100%; height: 100%; object-fit: cover; object-position: center 15%; display: block; }
     .profile-fallback { text-align: center; font-size: 0.78rem; color: #e2e8f0; padding: 0.6rem; }
     .header-info { flex: 1; }
     .role-tag {
@@ -98,7 +98,17 @@
     }
     .cert-card h3 { font-size: 0.95rem; margin-bottom: 0.22rem; color: var(--navy); }
     .cert-card p { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.65rem; }
-    .cert-thumb { width: 100%; height: 132px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); cursor: pointer; margin-bottom: 0.7rem; }
+    .cert-thumb {
+      width: 100%; height: 175px; object-fit: contain; background: #f8fafc;
+      border-radius: 8px; border: 1px solid var(--line); cursor: pointer; margin-bottom: 0.7rem; padding: 4px;
+    }
+    .ref-card {
+      background: #f8fafc; border: 1px solid var(--line); border-left: 4px solid var(--teal);
+      border-radius: 10px; padding: 1rem 1.2rem;
+    }
+    .ref-card h3 { color: var(--navy); font-size: 1rem; margin-bottom: 0.25rem; }
+    .ref-card p { font-size: 0.9rem; color: var(--text); margin-bottom: 0.18rem; }
+    .ref-card a { color: var(--teal); text-decoration: none; font-weight: 600; }
     .cv-footer { background: #0f2942; color: #cbd5e1; text-align: center; padding: 1.15rem; font-size: 0.86rem; }
     .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.84); z-index: 200; align-items: center; justify-content: center; padding: 1rem; }
     .modal.active { display: flex; }
@@ -119,15 +129,15 @@
       <a href="#certificates">Certificates</a>
       <a href="#skills">Skills</a>
       <a href="#education">Education</a>
+      <a href="#references">References</a>
     </div>
   </div>
   <article class="cv-sheet">
     <header class="cv-hero">
-      <img id="profileImg" src="20261225_235025.jpg" alt="Rajabu Kasuja Profile Photo" onerror="this.style.display='none'; document.getElementById('profileFallback').style.display='block';" />
+      <div class="profile-box">
+        <img id="profileImg" src="20261225_235025.jpg" alt="Rajabu Kasuja Profile Photo" onerror="this.style.display='none'; document.getElementById('profileFallback').style.display='block';" />
         <div id="profileFallback" class="profile-fallback" style="display:none;">Upload <strong>20261225_235025.jpg</strong></div>
       </div>
-
-        
       <div class="header-info">
         <span class="role-tag">Procurement &bull; Logistics &bull; Supply Chain</span>
         <h1>Rajabu Kasuja</h1>
@@ -175,14 +185,13 @@
         <h2 class="cv-heading">Certificates &amp; Verified Credentials</h2>
         <div class="cert-toolbar"><span>Click any certificate to inspect full view.</span><span>Folder: <code>certs/</code></span></div>
         <div class="cert-grid">
-          <div class="cert-card"><div><span class="cert-badge">UN / ESCAP</span><h3>Next Generation Trade Facilitation</h3><p>UNCTAD / ESCAP &bull; 19 May &ndash; 19 June 2025</p><img src="certs/unctad-trade-facilitation.jpg" alt="UNCTAD ESCAP Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/unctad-trade-facilitation.jpg')">View Certificate</button></div>
-          <div class="cert-card"><div><span class="cert-badge">CIQ / Athena</span><h3>Procurement Management &amp; Acquisition (Level 7)</h3><p>Athena Global Education &bull; 21 Aug 2026 &bull; 100/100</p><img src="certs/athena-procurement-level7.jpg" alt="Athena Level 7 Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/athena-procurement-level7.jpg')">View Certificate</button></div>
-          <div class="cert-card"><div><span class="cert-badge">Forage</span><h3>BCG X &ndash; Data Science Job Simulation</h3><p>August 20th, 2026</p><img src="certs/bcgx-data-science.jpg" alt="BCG X Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/bcgx-data-science.jpg')">View Certificate</button></div>
-          <div class="cert-card"><div><span class="cert-badge">Forage</span><h3>Citi &ndash; Markets Sales &amp; Trading Simulation</h3><p>August 26th, 2026</p><img src="certs/citi-markets-sales.jpg" alt="Citi Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/citi-markets-sales.jpg')">View Certificate</button></div>
-          <div class="cert-card"><div><span class="cert-badge">Forage</span><h3>Third Bridge &ndash; Client Service Delivery</h3><p>November 21st, 2026</p><img src="certs/third-bridge-client-service.jpg" alt="Third Bridge Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/third-bridge-client-service.jpg')">View Certificate</button></div>
-          <div class="cert-card"><div><span class="cert-badge">Forage</span><h3>NBN &ndash; Trainee Customer Field Technician</h3><p>November 20th, 2026</p><img src="certs/nbn-field-technician.jpg" alt="NBN Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/nbn-field-technician.jpg')">View Certificate</button></div>
-          <div class="cert-card"><div><span class="cert-badge">HP LIFE</span><h3>Customer Relationship Management</h3><p>HP Foundation &bull; 12/23/2026</p><img src="certs/hp-crm.jpg" alt="HP Foundation Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/hp-crm.jpg')">View Certificate</button></div>
-          <div class="cert-card"><div><span class="cert-badge">The Art of Service Academy</span><h3>Generative AI Security &amp; Algorithmic Recommendations</h3><p>Certificate of Applied Competence &bull; 21 December 2026</p><img src="certs/art-of-service-ai-governance.jpg" alt="The Art of Service Academy Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/art-of-service-ai-governance.jpg')">View Certificate</button></div>
+          <div class="cert-card"><div><span class="cert-badge">UN / ESCAP</span><h3>Next Generation Trade Facilitation</h3><p>UNCTAD / ESCAP &bull; 19 May &ndash; 19 June 2025</p><img src="certs/Screenshot_20261225-225105_Drive.jpg" alt="UNCTAD ESCAP Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/Screenshot_20261225-225105_Drive.jpg')">View Certificate</button></div>
+          <div class="cert-card"><div><span class="cert-badge">CIQ / UniAthena</span><h3>Procurement Management &amp; Acquisition (Level 7)</h3><p>UniAthena &bull; 31 Aug 2026 &bull; 100/100</p><img src="certs/20261226_074358.jpg" alt="CIQ UniAthena Level 7 Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/20261226_074358.jpg')">View Certificate</button></div>
+          <div class="cert-card"><div><span class="cert-badge">Forage</span><h3>BCG X &ndash; Data Science Job Simulation</h3><p>August 20th, 2026</p><img src="certs/20261226_074949.jpg" alt="BCG X Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/20261226_074949.jpg')">View Certificate</button></div>
+          <div class="cert-card"><div><span class="cert-badge">Forage</span><h3>Citi &ndash; Markets Sales &amp; Trading Simulation</h3><p>August 26th, 2026</p><img src="certs/20261225_182747.jpg" alt="Citi Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/20261225_182747.jpg')">View Certificate</button></div>
+          <div class="cert-card"><div><span class="cert-badge">Forage</span><h3>Third Bridge &ndash; Client Service Delivery</h3><p>November 21st, 2026</p><img src="certs/20261225_182628.jpg" alt="Third Bridge Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/20261225_182628.jpg')">View Certificate</button></div>
+          <div class="cert-card"><div><span class="cert-badge">HP LIFE</span><h3>Customer Relationship Management</h3><p>HP Foundation &bull; 12/23/2026</p><img src="certs/20261226_080406.jpg" alt="HP Foundation Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/20261226_080406.jpg')">View Certificate</button></div>
+          <div class="cert-card"><div><span class="cert-badge">The Art of Service Academy</span><h3>Generative AI Security &amp; Algorithmic Recommendations</h3><p>Certificate of Applied Competence &bull; 21 December 2026</p><img src="certs/20261226_074550.jpg" alt="The Art of Service Academy Certificate" class="cert-thumb" onclick="openModal(this.src)" /></div><button type="button" class="btn btn-navy" onclick="openModal('certs/20261226_074550.jpg')">View Certificate</button></div>
         </div>
       </section>
       <section id="skills" class="cv-section">
@@ -209,6 +218,17 @@
         <p><strong>Work Preference:</strong> Procurement, Purchasing, Logistics and Supply Chain Operations</p>
         <p><strong>Professional Interests:</strong> Procurement Administration, Supplier Coordination, Trade Facilitation, Purchasing and Supply Chain Operations</p>
       </section>
+      <section id="references" class="cv-section">
+        <h2 class="cv-heading">References</h2>
+        <div class="ref-card">
+          <h3>Mr. Kulwa Kapama</h3>
+          <p><strong>Title:</strong> Manager Network Management</p>
+          <p><strong>Organization:</strong> eGovernment Authority (eGA)</p>
+          <p><strong>Address:</strong> P.O. Box 4273, Dar es Salaam</p>
+          <p><strong>Email:</strong> <a href="mailto:kulwa.kapama@ega.go.tz">kulwa.kapama@ega.go.tz</a></p>
+          <p><strong>Phone:</strong> <a href="tel:+255756514152">+255 756 514 152</a></p>
+        </div>
+      </section>
     </div>
     <footer class="cv-footer">Rajabu Kasuja &bull; Procurement, Logistics &amp; Supply Chain Management Portfolio</footer>
   </article>
@@ -226,4 +246,5 @@
   </script>
 </body>
 </html>
+
 
